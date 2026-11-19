@@ -116,7 +116,7 @@ img{display:block}
 
 .wrap{max-width:var(--max); margin:0 auto; padding:0 var(--shell)}
 
-.eyebrow{font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3)}
+.eyebrow{font-size:14px; line-height:1.45; color:var(--ink-2)}
 .t2{color:var(--ink-2)} .t3{color:var(--ink-3)}
 .measure{max-width:46ch}
 
@@ -210,7 +210,10 @@ img{display:block}
 .btn--primary svg{opacity:.85}
 
 /* ═══ HERO ═══ */
-.hero{position:relative; padding-block:clamp(88px,12vw,170px) clamp(56px,7vw,96px); overflow:hidden}
+/* Низ первого экрана равен отступу секции: тогда граница «шапка → Результат»
+   набирается так же, как все остальные границы на странице — 144 | линия | 144.
+   Раньше тут было 96 + 144 без линии, и это читалось как провал. */
+.hero{position:relative; padding-block:clamp(88px,12vw,170px) var(--sec-pad); overflow:hidden}
 /* два градиентных пятна из макета — голубое и пурпурное, со смещением друг относительно друга.
    Геометрия снята с фреймов Bubble Blur: 1500×750, эллипс 70.71% от бокса. */
 .hero::before, .hero::after{
@@ -382,15 +385,18 @@ img{display:block}
 .feature--rev{grid-template-columns:1.05fr 1fr}
 .feature--rev .feature__body{order:2}
 .feature--rev .feature__media{order:1}
+/* В одну колонку экран идет первым: сначала показываем, что сделано,
+   потом рассказываем. Кнопка «Смотреть кейс» так остается в конце карточки,
+   а не висит над картинкой, к которой она ведет. */
 @media(max-width:940px){
-  .feature{grid-template-columns:1fr; gap:28px}
-  .feature--rev{grid-template-columns:1fr}
-  .feature--rev .feature__body{order:1}
-  .feature--rev .feature__media{order:2}
+  .feature,.feature--rev{grid-template-columns:1fr; gap:28px}
+  .feature__media,.feature--rev .feature__media{order:1}
+  .feature__body,.feature--rev .feature__body{order:2}
 }
-/* на телефоне визуал в этой карточке снят: заголовок, текст, две цифры
-   и кнопка уже рассказывают кейс, а скриншот кабинета на 350px нечитаем */
-@media(max-width:700px){ .feature__media{display:none} }
+/* На телефоне визуал остается: сайт дизайнера без единого экрана продукта
+   выглядит пустым. Читаемость решена кадром — в карточке лежит не весь
+   кабинет целиком, а один фрагмент механики (спецпредложение в чате),
+   поэтому он разбирается и на 350px. */
 
 /* ═══ EXPERIENCE TABLE ═══ */
 /* строки таблицы сняты с макета: 24px по вертикали, роль 17px,
@@ -514,7 +520,7 @@ img{display:block}
 
 .facts{display:grid; grid-template-columns:repeat(4,1fr); gap:var(--gap);
   margin-top:clamp(34px,4.5vw,56px); padding-top:26px; border-top:1px solid var(--line)}
-.facts dt{font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3); margin-bottom:7px}
+.facts dt{font-size:14px; line-height:1.45; color:var(--ink-2); margin-bottom:6px}
 .facts dd{font-size:15px; color:var(--ink)}
 
 .shot{margin-top:clamp(34px,4.5vw,56px); padding:clamp(18px,2.6vw,40px);
