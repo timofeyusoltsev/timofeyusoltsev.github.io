@@ -334,7 +334,7 @@ document.querySelectorAll('[data-composer]').forEach((form) => {
     tg:   { to: '@norse_tm', url: () => 'https://t.me/norse_tm' },
     mail: { to: 'timofeyusoltsev1@gmail.com',
             url: (text) => `mailto:timofeyusoltsev1@gmail.com?body=${encodeURIComponent(text)}` },
-    in:   { to: 'linkedin.com/in/timofey-usoltsev', url: () => 'https://www.linkedin.com/in/timofey-usoltsev/' },
+    in:   { to: 'linkedin.com/in/timofei-usoltsev', url: () => 'https://www.linkedin.com/in/timofei-usoltsev/' },
   };
   const tabs = form.querySelectorAll('[role="tab"]');
   const to = form.querySelector('[data-to]');
