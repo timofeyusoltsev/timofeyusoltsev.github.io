@@ -1,4 +1,4 @@
-/* Общий скрипт сайта: появление блоков и карусели экранов. */
+/* Site script: reveal on scroll, screen lightbox, email copy, strips, header state. */
 
 /* ── появление блоков ───────────────────────────────────────────────── */
 // при захвате макета в фигму ничего не прокручивается, поэтому показываем все сразу
@@ -24,120 +24,8 @@ const CROSS       = 'M6 6l12 12M18 6 6 18';
 // подписи для кнопок и скринридера — у английской версии свои
 const EN = document.documentElement.lang === 'en';
 const L = EN
-  ? { prev: 'Previous screen', next: 'Next screen', screen: (i, n) => `Screen ${i} of ${n}`,
-      gallery: 'Screens, use arrow keys to scroll', close: 'Close', copied: 'Address copied ✓' }
-  : { prev: 'Предыдущий экран', next: 'Следующий экран', screen: (i, n) => `Экран ${i} из ${n}`,
-      gallery: 'Экраны, листайте стрелками', close: 'Закрыть', copied: 'Адрес скопирован ✓' };
-
-/* ── карусель экранов ───────────────────────────────────────────────── */
-// Разметка задает только дорожку со слайдами; стрелки и точки строятся здесь,
-// чтобы без JS блок оставался обычной прокручиваемой лентой, а не мертвыми кнопками.
-// Вид один и тот же у всех визуалов: стрелки по бокам карточки, точки под лентой.
-const setupCarousel = (root) => {
-  const track = root.querySelector('.carousel__track');
-  const viewport = root.querySelector('.carousel__viewport') || track.parentElement;
-  const slides = Array.from(track.children);
-  if (slides.length < 2) return;
-
-  const button = (dir, label, path) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = `carousel__nav carousel__nav--${dir}`;
-    b.setAttribute('aria-label', label);
-    b.innerHTML = icon(path);
-    return b;
-  };
-  const prev = button('prev', L.prev, ARROW_LEFT);
-  const next = button('next', L.next, ARROW_RIGHT);
-  viewport.append(prev, next);
-
-  const dots = document.createElement('div');
-  dots.className = 'carousel__dots';
-  slides.forEach((_, i) => {
-    const dot = document.createElement('button');
-    dot.type = 'button';
-    dot.className = 'carousel__dot';
-    dot.setAttribute('aria-label', L.screen(i + 1, slides.length));
-    dot.addEventListener('click', () => go(i));
-    dots.append(dot);
-  });
-  root.append(dots);
-
-  // текущий слайд — тот, чей центр ближе всего к центру окна просмотра
-  const current = () => {
-    const middle = track.scrollLeft + track.clientWidth / 2;
-    let best = 0, bestDist = Infinity;
-    slides.forEach((s, i) => {
-      const dist = Math.abs(s.offsetLeft + s.offsetWidth / 2 - middle);
-      if (dist < bestDist) { bestDist = dist; best = i; }
-    });
-    return best;
-  };
-
-  const go = (i) => {
-    const slide = slides[Math.max(0, Math.min(slides.length - 1, i))];
-    const left = slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2;
-    track.scrollTo({ left, behavior: 'smooth' });
-  };
-
-  const sync = () => {
-    const i = current();
-    Array.from(dots.children).forEach((d, n) =>
-      d.setAttribute('aria-current', String(n === i)));
-    prev.disabled = track.scrollLeft <= 1;
-    next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1;
-  };
-
-  prev.addEventListener('click', () => go(current() - 1));
-  next.addEventListener('click', () => go(current() + 1));
-
-  // лента доступна с клавиатуры: Tab ставит фокус, стрелки листают
-  track.tabIndex = 0;
-  track.setAttribute('role', 'region');
-  // у каждой ленты своя подпись — одинаковые области скринридер не различит
-  const caption = root.closest('figure')?.querySelector('figcaption')?.textContent.trim();
-  track.setAttribute('aria-label', caption ? `${L.gallery}: ${caption}` : L.gallery);
-  track.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft')  { e.preventDefault(); go(current() - 1); }
-    if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
-  });
-
-  let settle;
-  track.addEventListener('scroll', () => {
-    clearTimeout(settle);
-    settle = setTimeout(sync, 60);
-  }, { passive: true });
-  window.addEventListener('resize', sync);
-
-  // ленту можно и просто тянуть мышью; на тач-устройствах работает родная прокрутка
-  let down = false, startX = 0, startLeft = 0, moved = 0;
-  track.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'touch') return;
-    down = true; moved = 0; startX = e.clientX; startLeft = track.scrollLeft;
-    track.classList.add('is-drag');
-    try { track.setPointerCapture(e.pointerId); } catch (err) { /* синтетика без захвата */ }
-  });
-  track.addEventListener('pointermove', (e) => {
-    if (!down) return;
-    const dx = e.clientX - startX;
-    if (Math.abs(dx) > moved) moved = Math.abs(dx);
-    track.scrollLeft = startLeft - dx;
-    e.preventDefault();
-  });
-  const release = () => { down = false; track.classList.remove('is-drag'); sync(); };
-  track.addEventListener('pointerup', release);
-  track.addEventListener('pointercancel', release);
-  track.addEventListener('lostpointercapture', release);
-  // протяжка не должна засчитаться как клик по ссылке внутри слайда
-  track.addEventListener('click', (e) => {
-    if (moved > 6) { e.preventDefault(); e.stopPropagation(); }
-  }, true);
-  track.addEventListener('dragstart', (e) => e.preventDefault());
-
-  sync();
-};
-
-document.querySelectorAll('[data-carousel]').forEach(setupCarousel);
+  ? { prev: 'Previous screen', next: 'Next screen', close: 'Close', copied: 'Address copied ✓' }
+  : { prev: 'Предыдущий экран', next: 'Следующий экран', close: 'Закрыть', copied: 'Адрес скопирован ✓' };
 
 /* ── увеличение экранов ─────────────────────────────────────────────── */
 // Кабинеты и схемы в кейсах на десктопе сжаты до нечитаемых подписей.
@@ -203,10 +91,10 @@ if (zoomables.length) {
       document.elementsFromPoint(e.clientX, e.clientY).find((el) => el.classList?.contains('zoomable'));
     if (img) open(img);
   });
-  // с клавиатуры: фокус на ленте + Enter открывает экран по центру
+  // keyboard: focus a screen strip and press Enter to open the screen in the middle
   document.addEventListener('keydown', (e) => {
     const track = document.activeElement;
-    if (e.key !== 'Enter' || !lb.hidden || !track?.classList.contains('carousel__track')) return;
+    if (e.key !== 'Enter' || !lb.hidden || !track?.classList.contains('w-strip')) return;
     const mid = track.getBoundingClientRect().left + track.clientWidth / 2;
     const imgs = Array.from(track.querySelectorAll('.zoomable'));
     const img = imgs.sort((a, b) => {
@@ -286,79 +174,6 @@ document.querySelectorAll('[data-copy]').forEach((a) => {
   });
 });
 
-/* ── главная v4: живые элементы ─────────────────────────────────────── */
-// Оглавление кейсов: наведение или фокус раскрывает строку, курсор «Вы» едет за ней.
-document.querySelectorAll('[data-index]').forEach((index) => {
-  const rows = Array.from(index.querySelectorAll('.h-row'));
-  const cursor = index.querySelector('.h-index__cursor');
-  const open = (row) => {
-    rows.forEach((r) => r.classList.toggle('is-open', r === row));
-    if (cursor) cursor.style.top = `${row.offsetTop + 40}px`;
-  };
-  rows.forEach((row) => {
-    row.addEventListener('mouseenter', () => open(row));
-    row.addEventListener('focus', () => open(row));
-  });
-});
-
-// «До / После»: та же цифра в двух состояниях — так видно, на сколько сдвинулась конверсия
-document.querySelectorAll('[data-toggle]').forEach((box) => {
-  const value = box.querySelector('[data-value]');
-  const caption = box.querySelector('[data-caption]');
-  const buttons = box.querySelectorAll('.h-toggle button');
-  buttons.forEach((b) => b.addEventListener('click', () => {
-    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    value.textContent = b.dataset.v;
-    caption.textContent = b.querySelector('[data-cap]').textContent;
-    box.querySelector('.h-toggle .h-cursor')?.remove();
-  }));
-});
-
-// «Плеер» в рандомном факте: волна оживает по нажатию. Звука нет — это жест, а не плеер.
-document.querySelectorAll('[data-player]').forEach((p) => {
-  const btn = p.querySelector('button');
-  btn.addEventListener('click', () => {
-    const on = !p.classList.contains('is-playing');
-    p.classList.toggle('is-playing', on);
-    btn.setAttribute('aria-pressed', String(on));
-  });
-});
-
-// Черновик сообщения: вкладка выбирает канал, «Отправить» открывает его с текстом.
-// Telegram не принимает текст в ссылке на профиль, поэтому текст сначала копируется.
-document.querySelectorAll('[data-composer]').forEach((form) => {
-  const T = EN
-    ? { tg: 'Text copied — paste it into the chat', mail: 'Opening your mail app', in: 'Opening LinkedIn' }
-    : { tg: 'Текст скопирован — вставьте в чат', mail: 'Открываю почту', in: 'Открываю LinkedIn' };
-  const CH = {
-    tg:   { to: '@norse_tm', url: () => 'https://t.me/norse_tm' },
-    mail: { to: 'timofeyusoltsev1@gmail.com',
-            url: (text) => `mailto:timofeyusoltsev1@gmail.com?body=${encodeURIComponent(text)}` },
-    in:   { to: 'linkedin.com/in/timofei-usoltsev', url: () => 'https://www.linkedin.com/in/timofei-usoltsev/' },
-  };
-  const tabs = form.querySelectorAll('[role="tab"]');
-  const to = form.querySelector('[data-to]');
-  const hint = form.querySelector('[data-hint]');
-  const draft = form.querySelector('[data-draft]');
-  const hintText = hint.textContent;
-  let ch = 'tg';
-  tabs.forEach((t) => t.addEventListener('click', () => {
-    ch = t.dataset.ch;
-    tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
-    to.textContent = CH[ch].to;
-  }));
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const text = draft.value.trim();
-    if (ch === 'tg') { try { await navigator.clipboard.writeText(text); } catch (err) { /* без буфера просто откроем чат */ } }
-    hint.textContent = T[ch];
-    setTimeout(() => { hint.textContent = hintText; }, 3000);
-    if (ch === 'mail') location.href = CH.mail.url(text);
-    else window.open(CH[ch].url(text), '_blank', 'noopener');
-  });
-});
-
-
 // v5: screen strips scroll sideways when they overflow — make them reachable by keyboard
 document.querySelectorAll('.w-strip').forEach((s) => {
   s.tabIndex = 0;
@@ -387,8 +202,6 @@ document.querySelectorAll('.w-strip, .w-case .w-stage').forEach((s) => {
   addEventListener('load', update);
   update();
 });
-
-// copy feedback is announced to screen readers
 
 // v5.6: header — the current section is highlighted. On the homepage it follows scrolling;
 // on case pages "Cases" is always the current section.
