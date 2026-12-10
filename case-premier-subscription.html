@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Единая подписка из трех сервисов</title>
+<title>Единая подписка из трех сервисов — кейс PREMIER · Тимофей Усольцев</title>
 <meta name="description" content="Свел подписки PREMIER, RUTUBE и Газпром Бонус в один продукт: один профиль, один платежный сценарий. Конверсия покупки +14%, средний чек +21%, отток −11%, LTV +21%.">
 <script>document.documentElement.classList.add('js')</script>
 
@@ -29,7 +29,7 @@
 <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=ccb04278">
+<link rel="stylesheet" href="site.css?v=f6e37812">
 <!-- Мост захвата в Figma: грузится только при открытии страницы
      с хешем #figmacapture=..., поэтому посетителям сторонний скрипт не уходит. -->
 <script>
@@ -45,59 +45,63 @@ if (location.hash.includes('figmacapture')) {
 
 <nav class="nav">
   <div class="nav__in">
-    <a class="nav__name" href="index.html"><span class="nm-full">Тимофей Усольцев</span><span class="nm-short">Т. Усольцев</span></a>
+    <a class="nav__name nav__home" href="index.html">Тимофей Усольцев</a>
     <div class="nav__links">
       <a href="index.html#cases">Кейсы</a>
       <a href="index.html#exp">Опыт</a>
-      <a href="index.html#approach">Подход</a>
+      <a href="#contact">Контакты</a>
     </div>
     <div class="nav__acts">
       <a class="btn btn--bare btn--lang" href="/en/case-premier-subscription.html" hreflang="en" lang="en" title="Переключить на английский">EN</a>
-      <a class="btn btn--bare" href="https://drive.google.com/file/d/1oHrbRZ41Jqhdutdr8XZwaJY3U4UAe5Hu/view?usp=sharing" target="_blank" rel="noopener">CV</a>
-      <a class="btn" href="https://t.me/norse_tm" target="_blank" rel="noopener">Написать</a>
+      <a class="btn btn--bare" href="https://drive.google.com/file/d/1oHrbRZ41Jqhdutdr8XZwaJY3U4UAe5Hu/view?usp=sharing" target="_blank" rel="noopener">Резюме</a>
     </div>
   </div>
 </nav>
 
-<main id="top">
+<main id="top" class="k k--dark">
 
-  <header class="chero wrap rv">
+  <header class="k-hero wrap rv">
+    <div class="k-hero__top"><a class="k-kicker" href="index.html#cases">← <span class="w-u">Кейсы</span><span class="k-kicker__n"> · 03 / 04</span></a></div>
     <span class="case__co"><span class="mark mark--pr" aria-hidden="true"><img src="assets/logo-premier.png" alt=""></span>PREMIER · 20M+ MAU</span>
-    <h1>Единая подписка<br>из трех сервисов</h1>
+    <h1>Единая подписка из трех сервисов</h1>
     <p class="chero__lead">Свел подписки PREMIER, RUTUBE и Газпром Бонус в один продукт:
-    один профиль, один платежный сценарий,<br>вся ценность видна до оплаты.</p>
-  </header>
-
-  <div class="wrap">
-    <dl class="facts rv">
+    один профиль, один платежный сценарий, <br>вся ценность видна до оплаты.</p>
+    <dl class="facts k-facts">
       <div><dt>Роль</dt><dd>Product Designer</dd></div>
       <div><dt>Период</dt><dd>2025</dd></div>
       <div><dt>Платформы</dt><dd>Web, Mobile</dd></div>
-      <div><dt>Результат</dt><dd>+14% конверсия покупки</dd></div>
+      <div><dt>Результат</dt><dd>+14% конверсия покупки · +21% средний чек · +21% LTV за 3 месяца</dd></div>
     </dl>
+  </header>
 
-    <figure class="fig rv">
-      <img class="fig__img" src="assets/case/sub-hero.webp" width="607" height="640"
+  <div class="k-stage h-dots">
+    <div class="wrap">
+    <figure class="fig k-stage__fig rv">
+      <img class="fig__img" style="--w:607px" src="assets/case/sub-hero.webp" width="607" height="640"
            alt="Экран успеха после оформления подписки PREMIER с кликабельным списком партнеров">
-      <figcaption>Экран успеха: с кликабельным списком партнеров и СТА кнопкой</figcaption>
+      <figcaption>Экран успеха: кликабельный список партнеров и кнопка действия</figcaption>
     </figure>
+    </div>
   </div>
 
-  <section class="sec wrap">
+  <section class="k-sec">
+  <div class="wrap k-sec__in">
+    <div class="k-rail"><span class="k-rail__t">Контекст</span></div>
     <div class="cs rv">
-      <span class="eyebrow">Контекст</span>
       <h2>Экосистема на бумаге,<br>3 продукта в интерфейсе</h2>
-      <p class="t2">PREMIER давал доступ к своим сериалам и фильмам, Rutube — к видеохостингу,
+      <p class="t2">PREMIER давал доступ к своим сериалам и фильмам, RUTUBE — к видеохостингу,
       «Газпром Бонус» — к своей экосистеме. На бумаге это была единая экосистемная связка,
       но пользователь сталкивался с тремя разными продуктами: разные профили, разные платежные
       сценарии, разный язык описания одной и той же ценности.<br>Выгоду приходилось собирать
       в голове самостоятельно.</p>
     </div>
+  </div>
   </section>
 
-  <section class="sec sec--line wrap">
+  <section class="k-sec">
+  <div class="wrap k-sec__in">
+    <div class="k-rail"><span class="k-rail__t">Гипотеза</span></div>
     <div class="cs rv">
-      <span class="eyebrow">Гипотеза</span>
       <h2>Решение об оплате тормозит не цена, а непонимание</h2>
       <p class="t2">Бизнес-гипотеза, с которой заходили в проект: если у пользователя один профиль,
       один понятный платежный сценарий и вся ценность подписки видна сразу, — то он быстрее
@@ -109,15 +113,17 @@ if (location.hash.includes('figmacapture')) {
     </div>
 
     <figure class="fig rv">
-      <img class="fig__img" src="assets/case/sub-flow.webp" width="910" height="299"
+      <img class="fig__img" style="--w:910px" src="assets/case/sub-flow.webp" width="910" height="299"
            alt="Начало продуктового флоу единой подписки PREMIER">
       <figcaption>Начало продуктового флоу</figcaption>
     </figure>
+  </div>
   </section>
 
-  <section class="sec sec--line wrap">
+  <section class="k-sec">
+  <div class="wrap k-sec__in">
+    <div class="k-rail"><span class="k-rail__t">Альтернативы</span></div>
     <div class="cs rv">
-      <span class="eyebrow">Альтернативы</span>
       <h2>Рынок умел удерживать ценой — задача была научиться объяснять</h2>
       <p class="t2">Готовые модели объединения подписок на рынке были, и почти все дешевле
       в реализации. Но гипотеза утверждала, что решение об оплате тормозит непонимание,
@@ -125,39 +131,41 @@ if (location.hash.includes('figmacapture')) {
     </div>
 
     <ul class="calls rv">
-      <li><span class="mk mk--yes" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.6 4.6L19 7.4"/></svg></span>
-        <b>Единый профиль и единый платежный сценарий</b>
+      <li class="is-yes"><b>Единый профиль и единый платежный сценарий</b>
         <span>Единственный вариант, который убирает причину, а не сообщает о ней. Позже к той же
         модели пришел рынок: Disney объявил о полном вшивании Hulu в Disney+ на одной платформе —
         ради вовлеченности и снижения оттока.</span></li>
-      <li><span class="mk" aria-hidden="true">—</span>
-        <b>Ценовой бандл: скидка на три подписки, три отдельных входа</b>
+    </ul>
+    <details class="w-out rv" data-out>
+      <summary><span>Отсеянные варианты</span> <span class="w-out__n">4</span></summary>
+      <ul class="w-out__list">
+        <li><b>Ценовой бандл: скидка на три подписки, три отдельных входа</b>
         <span>Так собран Disney+ / Hulu / HBO Max: общий счет, но три приложения и три аккаунта.
         Модель работает — 3-месячное удержание бандла 73% против 54–56% у тех же сервисов
         поодиночке. Удерживает здесь цена, а не понимание, поэтому проверить нашу гипотезу
         этим вариантом невозможно.</span></li>
-      <li><span class="mk" aria-hidden="true">—</span>
-        <b>Модель агрегатора, как Prime Video Channels</b>
+        <li><b>Модель агрегатора, как Prime Video Channels</b>
         <span>Партнерские подписки подключаются внутри одного интерфейса и одного счета,
         но остаются отдельными строками в биллинге, а часть контента уводит в приложение
         партнера. Для нас это сохранило бы три платежных сценария — ровно то, ради чего
         затевался проект.</span></li>
-      <li><span class="mk" aria-hidden="true">—</span>
-        <b>Опереться на бренд-локомотив вместо объяснения ценности</b>
+        <li><b>Опереться на бренд-локомотив вместо объяснения ценности</b>
         <span>У экосистемных подписок в России есть якорная: «Яндекс Плюс» называют основной
         43% тех, у кого подписок несколько. У «Газпром Бонуса» доля рынка — 2%. Тянуть связку
         узнаваемостью было нечем, ценность оставалось показывать интерфейсом.</span></li>
-      <li><span class="mk" aria-hidden="true">—</span>
-        <b>Наращивать пакет дальше вместо упрощения входа</b>
+        <li><b>Наращивать пакет дальше вместо упрощения входа</b>
         <span>Половина подписчиков экосистемных сервисов не пользуется входящими
         онлайн-кинотеатрами: «спящие» сервисы копятся, и однажды подписку отменяют целиком.
         Добавлять сервисы в пакет, который непонятен, — растить будущий отток.</span></li>
-    </ul>
+      </ul>
+    </details>
+  </div>
   </section>
 
-  <section class="sec sec--line wrap">
+  <section class="k-sec">
+  <div class="wrap k-sec__in">
+    <div class="k-rail"><span class="k-rail__t">Решение</span></div>
     <div class="cs rv">
-      <span class="eyebrow">Решение</span>
       <h2>Один сценарий покупки вместо трех параллельных</h2>
     </div>
 
@@ -183,35 +191,21 @@ if (location.hash.includes('figmacapture')) {
     </div>
 
     <figure class="fig rv">
-      <div class="carousel carousel--phones" data-carousel>
-        <div class="carousel__viewport">
-          <div class="carousel__track">
-            <div class="carousel__pane">
-              <img class="carousel__slide" src="assets/case/sub-screens-1.webp" width="218" height="470"
-                   alt="Витрина подписки: состав пакета и тарифы">
-            </div>
-            <div class="carousel__pane">
-              <img class="carousel__slide" src="assets/case/sub-screens-2.webp" width="218" height="470"
-                   alt="Оформление подписки и выбор способа оплаты">
-            </div>
-            <div class="carousel__pane">
-              <img class="carousel__slide" src="assets/case/sub-screens-3.webp" width="218" height="470"
-                   alt="Экран успеха после оплаты">
-            </div>
-            <div class="carousel__pane">
-              <img class="carousel__slide" src="assets/case/sub-screens-4.webp" width="218" height="470"
-                   alt="Активная подписка в профиле">
-            </div>
-          </div>
+      <div class="w-strip w-strip--phones w-strip--n4">
+          <img src="assets/case/sub-screens-1.webp" width="218" height="470" alt="Витрина подписки: состав пакета и тарифы">
+          <img src="assets/case/sub-screens-2.webp" width="218" height="470" alt="Оформление подписки и выбор способа оплаты">
+          <img src="assets/case/sub-screens-3.webp" width="218" height="470" alt="Экран успеха после оплаты">
+          <img src="assets/case/sub-screens-4.webp" width="218" height="470" alt="Активная подписка в профиле">
         </div>
-      </div>
-      <figcaption>Экраны сценария покупки</figcaption>
+      <figcaption>Витрина тарифа, выбор оплаты, экран успеха и управление подпиской</figcaption>
     </figure>
+  </div>
   </section>
 
-  <section class="sec sec--line wrap">
+  <section class="k-sec k-sec--result">
+  <div class="wrap k-sec__in">
+    <div class="k-rail"><span class="k-rail__t">Результат</span></div>
     <div class="cs rv">
-      <span class="eyebrow">Результат</span>
       <h2>Подписка стала восприниматься экосистемой с понятной выгодой</h2>
     </div>
     <div class="stats rv">
@@ -221,32 +215,42 @@ if (location.hash.includes('figmacapture')) {
       <div><b>+21%</b><span>LTV за первые 3 месяца</span></div>
     </div>
     <div class="cs rv" style="margin-top:var(--head-gap)">
-      <p class="t2">Гипотеза подтвердилась по всем трем метрикам: путь до оплаты стал короче
+      <p class="t2">Гипотеза подтвердилась по всем трем метрикам — конверсии, среднему чеку
+      и оттоку, а LTV за первые три месяца вырос на 21%. Путь до оплаты стал короче
       и понятнее, фрагментация опыта между сервисами снизилась. Проект заложил основу
       для дальнейшего роста LTV и удержания — единый профиль и единый платежный сценарий
       стали той базой, на которой можно развивать экосистемные предложения.</p>
     </div>
+  </div>
   </section>
 
-  <section class="sec wrap">
-    <a class="nextcase rv" href="case-wikkeo-bargaining.html">
-      <div class="nextcase__top">
-        <span class="eyebrow">Следующий кейс</span>
-        <span class="case__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-      </div>
-      <span class="nextcase__ttl">Механика торгов: больше сделок, активнее чаты<span class="nextcase__co"> — WIKKEO</span></span>
+  <section class="k-next-sec wrap">
+    <a class="k-next rv" href="case-premier-offline.html">
+      <span class="k-next__lbl"><span>Следующий кейс</span><span aria-hidden="true">·</span><span>PREMIER</span></span>
+      <span class="nextcase__ttl">Оффлайн-режим на мобильном</span>
+      <img class="k-next__peek" src="assets/case/off-hero-1.webp" alt="" width="232" height="131" loading="lazy">
+      <span class="k-next__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
+    <p class="k-all"><a href="index.html#cases"><span class="w-u">Все кейсы</span></a></p>
+  </section>
+
+  <section class="w-sec wrap" id="contact" aria-labelledby="ct-t">
+    <h2 class="w-label rv" id="ct-t">Контакты</h2>
+    <p class="w-text rv">Открыт к продуктовым и дизайн‑системным задачам.</p>
+    <ul class="w-links w-links--contact rv">
+      <li><a href="https://t.me/norse_tm" target="_blank" rel="noopener"><span class="w-u">Telegram</span><span class="w-arr" aria-hidden="true">↗</span></a></li>
+      <li><a href="mailto:timofeyusoltsev1@gmail.com" data-copy="timofeyusoltsev1@gmail.com" title="timofeyusoltsev1@gmail.com"><span class="w-u" data-copy-label>Email</span></a></li>
+      <li><a href="https://drive.google.com/file/d/1oHrbRZ41Jqhdutdr8XZwaJY3U4UAe5Hu/view?usp=sharing" target="_blank" rel="noopener"><span class="w-u">Резюме (PDF)</span><span class="w-arr" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://www.linkedin.com/in/timofey-usoltsev/" target="_blank" rel="noopener"><span class="w-u">LinkedIn</span><span class="w-arr" aria-hidden="true">↗</span></a></li>
+    </ul>
   </section>
 
   <div class="wrap">
-    <footer class="foot">
-      <span>© 2026 Тимофей Усольцев</span>
-      <span>Сделано руками</span>
-    </footer>
+    <footer class="foot w-foot"><span>© 2026 Тимофей Усольцев</span></footer>
   </div>
 
 </main>
 
-<script src="site.js?v=440fd595" defer></script>
+<script src="site.js?v=687c62bd" defer></script>
 </body>
 </html>
