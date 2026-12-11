@@ -100,7 +100,7 @@ if (location.hash.includes('figmacapture')) {
       <h2>What slows the decision to pay is not price, it is confusion</h2>
       <p class="t2">The business hypothesis we entered the project with: if the user has one profile, one clear payment flow and the whole value of the subscription visible at once, they decide to pay faster, understand better what they are paying for, and feel disappointed less often after the purchase.</p>
       <p class="t2">That gave a set of testable metrics: purchase conversion stood for the speed of the decision, average order value for understanding of value, churn for the absence of disappointment after paying.</p>
-      <p class="t2">We tested the core hypothesis separately with an A/B test on the top plan: what sells better — clear value or savings. One group saw the Gazprom Bonus perks next to the 499 ₽ plan with all three services. The other saw the 399 ₽ PREMIER + RUTUBE plan framed as a way to save money and still get both video services. The question was whether people would buy the top plan once they saw what the partner perks give them.</p>
+      <p class="t2">We tested the core hypothesis separately with a three-group A/B test. The first group saw PREMIER, RUTUBE and Gazprom Bonus for 399 ₽, the second the same three services for 499 ₽, the third PREMIER and RUTUBE for 499 ₽ with no partner perks. The first and second groups differed only in price, the second and third only in the Gazprom Bonus perks. That way we checked what moves a purchase more: the price or a clear value of the bundle.</p>
       <p class="t2">I did not see the test through: the rollout took a long time, and the final measurement happened after I had left the project. The numbers in the Results section are for the unified subscription as a whole, not for either test group.</p>
     </div>
 
@@ -153,7 +153,7 @@ if (location.hash.includes('figmacapture')) {
       <div class="step">
         <span class="step__n">01</span>
         <h3>One profile</h3>
-        <p>Entitlements for all three services are tied to a single account. The user no longer has to work out where one product ends and another begins.</p>
+        <p>Access to all three services is tied to one account, with sign-in through Gazprom ID (SSO). People no longer need to work out where one product ends and the next begins.</p>
       </div>
       <div class="step">
         <span class="step__n">02</span>
@@ -175,6 +175,13 @@ if (location.hash.includes('figmacapture')) {
           <img src="/assets/case/sub-m-4.webp" width="414" height="896" alt="My subscriptions: the active unified subscription and the next charge date">
         </div>
       <figcaption>Three plans in the same units, payment, one sign-in for every service and the active subscription (UI in Russian)</figcaption>
+    </figure>
+
+    <figure class="fig rv">
+      <div class="w-strip w-strip--phones">
+        <img src="/assets/case/sub-m-5.webp" width="414" height="896" alt="Retention screen on cancellation: Gazprom Bonus partner perks with Stay subscribed and Cancel subscription buttons">
+      </div>
+      <figcaption>Cancellation: before leaving, people see which partner perks they lose with the subscription (UI in Russian)</figcaption>
     </figure>
   </div>
   </section>
