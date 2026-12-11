@@ -76,13 +76,13 @@ if (location.hash.includes('figmacapture')) {
   <div class="k-stage h-dots">
     <div class="wrap">
     <figure class="fig k-stage__fig rv">
-      <div class="w-strip w-strip--wide w-strip--n4">
-          <img src="/assets/case/off-hero-1.webp" width="640" height="450" alt="Episode list with a Download season 1 button">
-          <img src="/assets/case/off-hero-2.webp" width="640" height="450" alt="Download quality settings and the Wi-Fi limit">
-          <img src="/assets/case/off-hero-3.webp" width="640" height="450" alt="Download in progress: per-episode progress">
-          <img src="/assets/case/off-hero-4.webp" width="640" height="450" alt="The downloads section with an error on one episode">
+      <div class="w-strip w-strip--phones w-strip--n4">
+          <img src="/assets/case/off-m-1.webp" width="414" height="920" alt="Series page with a download button">
+          <img src="/assets/case/off-m-2.webp" width="414" height="920" alt="Downloads section: device storage, progress, queue, pause and an error with its reason">
+          <img src="/assets/case/off-m-4.webp" width="414" height="920" alt="Opening offline: finished downloads are ready to watch, unfinished ones wait for a connection">
+          <img src="/assets/case/off-m-5.webp" width="414" height="920" alt="Watching a downloaded episode without internet">
         </div>
-      <figcaption>Season download: episode list, quality choice, per-episode progress and the downloads section with an error (UI in Russian)</figcaption>
+      <figcaption>The whole flow: downloading from the title page, the Downloads section, opening the app offline and watching (UI in Russian)</figcaption>
     </figure>
     </div>
   </div>
@@ -106,6 +106,14 @@ if (location.hash.includes('figmacapture')) {
       <p class="t2">Downloading an episode was possible, but the state of the process stayed opaque: whether the download was running or stalled, whether there was room on the device, what was already available offline and what was not. Downloads failed without explaining why.</p>
       <p class="t2">As a result the feature was used less than demand allowed — not because the need was missing, but because there was no trust in the result.</p>
     </div>
+
+    <figure class="fig rv">
+      <div class="w-strip w-strip--phones w-strip--n2">
+        <img src="/assets/case/off-before.webp" width="414" height="920" alt="Downloads before the redesign: identical spinners with no percentage or size, an error with no reason">
+        <img src="/assets/case/off-m-2.webp" width="414" height="920" alt="Downloads after the redesign: device storage, progress, queue, pause and the reason for an error">
+      </div>
+      <figcaption>Before and after. Left: the downloads section before the redesign, rebuilt from the design system since the old screens were not kept</figcaption>
+    </figure>
   </div>
   </section>
 
@@ -129,7 +137,7 @@ if (location.hash.includes('figmacapture')) {
         <li><b>Offline as a privilege of a higher plan</b>
         <span>Netflix does not offer Smart Downloads on the ad-supported plan — monetizing the feature exists and works. But it assumes the basic flow is already reliable. Selling access to something people do not trust is premature.</span></li>
         <li><b>Leave download expiry in the dark</b>
-        <span>The DRM industry standard: an availability window of up to 30 days, a viewing window of 48 hours from first play, plus a cap on downloads per device. Technically it is a given, but as product behavior it is the source of the worst case: downloaded it and ran out of time. So the deadlines have to be shown as a timer, not discovered after the fact.</span></li>
+        <span>The DRM industry standard: an availability window of up to 30 days, a viewing window of 48 hours from first play, plus a cap on downloads per device. Technically it is a given, but as product behavior it is the source of the worst case: downloaded it and ran out of time. So the storage period has to be shown upfront, not discovered after the fact.</span></li>
         <li><b>A downloads list with no device storage management</b>
         <span>In Netflix downloads you can see the size of each file, used and free space, sorting, and a warning when storage runs low. A section without that data stays just a list — it does not answer “what do I delete to make this fit”.</span></li>
       </ul>
@@ -163,8 +171,16 @@ if (location.hash.includes('figmacapture')) {
     </div>
 
     <figure class="fig rv">
+      <div class="w-strip w-strip--phones w-strip--n2">
+        <img src="/assets/case/off-m-3.webp" width="414" height="920" alt="Deleting downloads: two titles selected, the button shows how much space will be freed">
+        <img src="/assets/case/off-m-4.webp" width="414" height="920" alt="Opening offline: finished downloads are ready to watch, unfinished ones wait for a connection">
+      </div>
+      <figcaption>Deleting with a count of the space it frees, and opening the app with no connection</figcaption>
+    </figure>
+
+    <figure class="fig rv">
       <img class="fig__img" style="--w:876px" src="/assets/case/off-states.webp" width="876" height="2048"
-           alt="Download card states: queued, in progress, paused, failed, out of storage">
+           alt="Download cell states: downloaded, downloading, queued, paused, failed, selected for deletion, swipe to delete, unavailable">
       <figcaption>States of the download cards (UI in Russian)</figcaption>
     </figure>
   </div>

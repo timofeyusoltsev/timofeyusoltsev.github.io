@@ -77,13 +77,13 @@ if (location.hash.includes('figmacapture')) {
   <div class="k-stage h-dots">
     <div class="wrap">
     <figure class="fig k-stage__fig rv">
-      <div class="w-strip w-strip--wide w-strip--n4">
-          <img src="assets/case/off-hero-1.webp" width="640" height="450" alt="Список серий с кнопкой «Загрузить 1 сезон»">
-          <img src="assets/case/off-hero-2.webp" width="640" height="450" alt="Настройки качества загрузки и лимита по Wi-Fi">
-          <img src="assets/case/off-hero-3.webp" width="640" height="450" alt="Загрузка в процессе: прогресс по каждой серии">
-          <img src="assets/case/off-hero-4.webp" width="640" height="450" alt="Раздел загрузок с ошибкой на одной из серий">
+      <div class="w-strip w-strip--phones w-strip--n4">
+          <img src="assets/case/off-m-1.webp" width="414" height="920" alt="Карточка сериала с кнопкой загрузки">
+          <img src="assets/case/off-m-2.webp" width="414" height="920" alt="Раздел «Загрузки»: место на устройстве, прогресс, очередь, пауза и ошибка с причиной">
+          <img src="assets/case/off-m-4.webp" width="414" height="920" alt="Запуск без сети: скачанное доступно сразу, недокачанное ждет подключения">
+          <img src="assets/case/off-m-5.webp" width="414" height="920" alt="Просмотр скачанной серии без интернета">
         </div>
-      <figcaption>Загрузка сезона: список серий, выбор качества, прогресс по сериям и раздел загрузок с ошибкой</figcaption>
+      <figcaption>Сценарий целиком: загрузка из карточки, раздел «Загрузки», запуск без сети и просмотр</figcaption>
     </figure>
     </div>
   </div>
@@ -114,6 +114,14 @@ if (location.hash.includes('figmacapture')) {
       <p class="t2">В результате функцией пользовались реже, чем позволял спрос — не из-за
       отсутствия потребности, а из-за отсутствия доверия к результату.</p>
     </div>
+
+    <figure class="fig rv">
+      <div class="w-strip w-strip--phones w-strip--n2">
+        <img src="assets/case/off-before.webp" width="414" height="920" alt="Раздел загрузок до редизайна: одинаковые индикаторы без процентов и размера, ошибка без причины">
+        <img src="assets/case/off-m-2.webp" width="414" height="920" alt="Раздел загрузок после редизайна: место на устройстве, прогресс, очередь, пауза и причина ошибки">
+      </div>
+      <figcaption>Было и стало. Слева — раздел загрузок до редизайна, восстановлен по дизайн-системе: старые экраны не сохранились</figcaption>
+    </figure>
   </div>
   </section>
 
@@ -148,7 +156,7 @@ if (location.hash.includes('figmacapture')) {
         <span>Отраслевой стандарт DRM: окно доступности до 30 дней, окно просмотра
         48 часов с первого запуска, плюс лимит числа загрузок на устройство. Технически
         это данность, но как продуктовое поведение — источник худшего сценария: скачал
-        и не успел. Значит, сроки нужно показывать таймером, а не обнаруживать по факту.</span></li>
+        и не успел. Значит, срок хранения нужно показывать заранее, а не обнаруживать по факту.</span></li>
         <li><b>Список загрузок без работы с памятью устройства</b>
         <span>У Netflix в загрузках видны размер каждого файла, занятое и свободное место,
         сортировка и предупреждение при нехватке памяти. Раздел без этих данных остается
@@ -187,8 +195,16 @@ if (location.hash.includes('figmacapture')) {
     </div>
 
     <figure class="fig rv">
+      <div class="w-strip w-strip--phones w-strip--n2">
+        <img src="assets/case/off-m-3.webp" width="414" height="920" alt="Удаление загрузок: выбрано два тайтла, кнопка показывает, сколько места освободится">
+        <img src="assets/case/off-m-4.webp" width="414" height="920" alt="Запуск без сети: скачанное доступно сразу, недокачанное ждет подключения">
+      </div>
+      <figcaption>Удаление с подсчетом освобождаемого места и запуск приложения без сети</figcaption>
+    </figure>
+
+    <figure class="fig rv">
       <img class="fig__img" style="--w:876px" src="assets/case/off-states.webp" width="876" height="2048"
-           alt="Состояния карточек загрузки: очередь, прогресс, пауза, ошибка, нехватка памяти">
+           alt="Состояния ячейки загрузки: скачан, загружается, в очереди, на паузе, ошибка, выбор для удаления, удаление свайпом, недоступен">
       <figcaption>Состояния карточек загрузки контента</figcaption>
     </figure>
   </div>
