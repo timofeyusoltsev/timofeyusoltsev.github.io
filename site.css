@@ -766,7 +766,9 @@ img{display:block}
 /* подчеркивание только под словом */
 .w-links a,.w-more,.w-out summary{text-decoration:none}
 .w-u{text-decoration:underline dotted; text-decoration-color:var(--ink-2); text-underline-offset:3px; text-decoration-thickness:1px}
-.w-links a:hover .w-u,.w-more:hover .w-u{text-decoration-style:solid; text-decoration-color:var(--ink)}
+.w-links a:hover .w-u,.w-more:hover .w-u,.w-row__d a:hover .w-u,.w-row__d a:focus-visible .w-u{text-decoration-style:solid; text-decoration-color:var(--ink)}
+.w-row__d a{transition:color .2s var(--ease-out)}
+.w-row__d a:hover,.w-row__d a:focus-visible{color:var(--ink)}
 .w-out summary > span:first-child{text-decoration:underline dotted; text-decoration-color:var(--ink-2); text-underline-offset:3px}
 .k-next .nextcase__ttl::after{display:inline-block; margin-left:4px; text-decoration:none}
 .w-nb{white-space:nowrap}
